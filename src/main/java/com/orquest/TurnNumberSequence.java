@@ -1,9 +1,12 @@
 package com.orquest;
 
 public class TurnNumberSequence {
-    private static int turnNumber = 0;
 
-    public static int getNextTurnNumber() {
-        return turnNumber++;
+    private static TurnTicket last = new TurnTicket(-1);
+
+    public synchronized TurnTicket getNextTurnNumber() {
+        int turnNumber = last.getTurnNumber() + 1;
+        last = new TurnTicket(turnNumber);
+        return last;
     }
 }

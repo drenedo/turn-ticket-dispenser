@@ -1,10 +1,10 @@
 package com.orquest;
 
 public class TicketDispenser {
-    public TurnTicket getTurnTicket() {
-        int newTurnNumber = TurnNumberSequence.getNextTurnNumber();
-        TurnTicket newTurnTicket = new TurnTicket(newTurnNumber);
 
-        return newTurnTicket;
+    private static TurnNumberSequence sequence = new TurnNumberSequence();
+
+    public TurnTicket getTurnTicket() {
+        return sequence.getNextTurnNumber();
     }
 }
